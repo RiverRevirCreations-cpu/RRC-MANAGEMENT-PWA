@@ -95,6 +95,7 @@ function setAuth(token){
   var on=!!authToken;
   $('authLabel').textContent=on?'RRC account signed in':'Sign in to continue';
   ['enableBtn','testBtn','disableBtn','signOutBtn'].forEach(function(id){$(id).disabled=!on;});
+  $('signOutBtn').textContent='Sign out';
   $('loginView').hidden=on;
   frame.hidden=!on;
   if(on&&!frameLoaded){frame.src=GAS_URL;frameLoaded=true;}
@@ -102,9 +103,9 @@ function setAuth(token){
 }
 
 // Direct JSON call to the existing doPost bridge. Uses the same {action,args} contract as the GAS page.
-async function rrcCall(action,args){
+async function rrcCall(action,args,timeoutMs){
   var controller=new AbortController();
-  var timer=setTimeout(function(){controller.abort();},20000);
+  var timer=setTimeout(function(){controller.abort();},timeoutMs||20000);
   var body;
   try{
     var res=await fetch(GAS_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:action,args:args||[]}),signal:controller.signal});
@@ -191,12 +192,52 @@ $('loginForm').addEventListener('submit',async function(e){
   }
 });
 
-$('signOutBtn').addEventListener('click',function(){
-  var t=authToken;
-  setAuth('');
-  showLoginError('');
-  status('Signed out.');
-  revokeQuietly(t);
+// Unregisters this device on the server, then deletes the local FCM token.
+// Throws on any failure, so the caller can keep the user signed in.
+async function unregisterThisDevice(){
+  // Sign-out must never succeed offline: the server call cannot be made, so stop here.
+  if(navigator.onLine===false)throw new Error('You are offline. Connect to the internet to sign out.');
+  if(!deviceToken&&window.isSecureContext&&'Notification'in window&&Notification.permission==='granted'){
+    var reg=await navigator.serviceWorker.ready;
+    getMessaging();
+    deviceToken=await firebase.messaging().getToken({vapidKey:vapidKey,serviceWorkerRegistration:reg});
+  }
+  if(!deviceToken)return false;
+  var result=await rrcCall('unregisterRrcPushDevice',[authToken,deviceToken],5000);
+  if(!result||result.success===false)throw new Error(result&&result.message||'Unable to unregister this device.');
+  return true;
+}
+
+var signingOut=false;
+$('signOutBtn').addEventListener('click',async function(){
+  if(signingOut||busy)return;
+  signingOut=true;busy=true;
+  var btn=this;
+  btn.disabled=true;
+  status('Signing out…');
+  try{
+    var unregistered=await unregisterThisDevice();
+    // Server unregistration succeeded: delete the local FCM token, then revoke the session.
+    if(deviceToken){
+      try{getMessaging();await firebase.messaging().deleteToken();}
+      catch(e){console.warn('Local FCM token could not be deleted:',e);}
+      deviceToken='';
+    }
+    var t=authToken;
+    await rrcCall('revokeRrcAuthToken',[t],5000).catch(function(){});
+    setAuth('');
+    showLoginError('');
+    status(unregistered
+      ?'Signed out. This device was removed from RRC push notifications.'
+      :'Signed out. This browser had no active notification registration. If this device still appears in Push Devices, remove it from a signed-in session.');
+  }catch(err){
+    // Nothing is deleted or revoked on failure. The user stays signed in and can retry.
+    btn.textContent='Retry sign out';
+    status((err&&err.message)||'Sign-out failed. You are still signed in.',true);
+  }finally{
+    signingOut=false;busy=false;
+    btn.disabled=!authToken;
+  }
 });
 
 $('enableBtn').addEventListener('click',function(){
