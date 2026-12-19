@@ -1,0 +1,12 @@
+{
+  "id": "/RRC-MANAGEMENT-PWA/",
+  "name": "River Revir Creations Management System",
+  "short_name": "RRC Management",
+  "description": "River Revir Creations internal management system and notifications.",
+  "start_url": "/RRC-MANAGEMENT-PWA/",
+  "scope": "/RRC-MANAGEMENT-PWA/",
+  "display": "standalone",
+  "background_color": "#f3f5f9",
+  "theme_color": "#252b3b",
+  "icons": [{"src":"/RRC-MANAGEMENT-PWA/icons/rrc-icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
