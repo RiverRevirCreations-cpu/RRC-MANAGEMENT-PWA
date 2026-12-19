@@ -2,7 +2,7 @@
 importScripts('https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js');
 importScripts('https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging-compat.js');
 const APP_BASE='/RRC-MANAGEMENT-PWA/';
-const CACHE_NAME='rrc-management-shell-v1';
+const CACHE_NAME='rrc-management-shell-v2';
 const SHELL=[APP_BASE,APP_BASE+'index.html',APP_BASE+'manifest.webmanifest',APP_BASE+'icons/rrc-icon.svg'];
 firebase.initializeApp({apiKey:'AIzaSyCz08J41y6iXXh-mtnx-WZ8WmteJJhmDIo',authDomain:'rrc-device-notifications.firebaseapp.com',projectId:'rrc-device-notifications',storageBucket:'rrc-device-notifications.firebasestorage.app',messagingSenderId:'975309607145',appId:'1:975309607145:web:448e5db23b866594efa078',measurementId:'G-Y0W3V77G2Y'});
 const messaging=firebase.messaging();
