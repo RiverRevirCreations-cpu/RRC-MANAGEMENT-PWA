@@ -13,29 +13,41 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{margin:0;width:100%;height:100%;overflow:hidden}
-.shell{height:100dvh;display:flex;flex-direction:column}
-.topbar{min-height:64px;background:#252b3b;color:#fff;display:flex;align-items:center;gap:14px;padding:9px 18px;box-shadow:0 2px 10px #1112;z-index:2}
-.brand{font-weight:800;letter-spacing:.2px;white-space:nowrap}
-.brand small{display:block;font-size:10px;letter-spacing:1.4px;color:#c7d2fe;margin-top:2px}
+.shell{height:100%;display:flex;flex-direction:column}
+.topbar{flex:0 0 auto;min-height:52px;background:#252b3b;color:#fff;display:flex;align-items:center;gap:10px;padding:6px 12px;z-index:2}
+.brand{font-weight:700;font-size:14px;white-space:nowrap;line-height:1.15}
+.brand small{display:block;font-size:9px;letter-spacing:1.2px;color:#aab4d4;font-weight:600}
 .spacer{flex:1}
-.auth{font-size:12px;color:#dbe4ff;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.toolbar{display:flex;gap:7px;align-items:center}
-button{border:0;border-radius:9px;padding:10px 13px;font-weight:700;cursor:pointer;background:#eef2ff;color:#283b91}
+.auth{font-size:12px;color:#c7d2fe;white-space:nowrap}
+.toolbar{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+button{border:0;border-radius:8px;padding:7px 10px;font-size:12px;font-weight:700;cursor:pointer;background:#eef2ff;color:#283b91;font-family:inherit}
 button.primary{background:#4b55ce;color:#fff}
-button:disabled{opacity:.5;cursor:not-allowed}
-.status{font-size:11px;color:#dce3f5;max-width:250px}
-.frame-wrap{flex:1;min-height:0;background:#fff;display:flex;flex-direction:column}
-.app-frame{border:0;width:100%;flex:1;min-height:0;display:block;background:#fff}
-.install-hint{font-size:11px;color:#cbd5e1;white-space:nowrap}
-.login-view{flex:1;display:flex;align-items:center;justify-content:center;padding:20px;background:#f3f5f9}
-.login-card{background:#fff;color:#172033;border-radius:14px;padding:24px;width:100%;max-width:360px;box-shadow:0 6px 24px #1116}
-.login-card h1{font-size:20px;margin:0 0 6px}
-.login-card label{display:block;font-size:13px;font-weight:600;margin-top:14px}
-.login-card input{display:block;width:100%;margin-top:6px;padding:11px 12px;border:1px solid #cbd5e1;border-radius:9px;font-size:16px;font-family:inherit}
-.login-card button{width:100%;margin-top:18px;padding:12px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.pill{position:fixed;right:18px;bottom:18px;z-index:6;display:inline-flex;align-items:center;gap:9px;border-radius:999px;padding:12px 18px;background:#1e293b;color:#fff;border:0;box-shadow:0 8px 24px #0f172a40;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap}
+.pill svg{width:18px;height:18px;flex:0 0 auto}
+.pill:focus-visible{outline:2px solid #a5b4fc;outline-offset:2px}
+.dot{width:9px;height:9px;border-radius:50%;background:#94a3b8;flex:0 0 auto;box-shadow:0 0 0 2px #1e293b}
+.pill.on .dot{background:#22c55e}
+.pill.off .dot{background:#f59e0b}
+.pill.error .dot{background:#ef4444}
+.notif-panel{position:fixed;bottom:76px;right:18px;width:min(340px,calc(100vw - 36px));max-height:70vh;overflow:auto;background:#fff;color:#172033;border-radius:12px;box-shadow:0 8px 28px #0f172a33;padding:14px;z-index:5}
+.panel-row{display:flex;justify-content:space-between;gap:12px;font-size:13px;padding:6px 0;border-bottom:1px solid #eef1f6}
+.panel-row span{color:#64748b}
+.panel-status{font-size:12px;color:#475569;margin:10px 0 0;min-height:18px}
+.notif-panel .toolbar{margin-top:12px;gap:6px}
+.notif-panel button{background:#eef2ff;color:#283b91}
+.notif-panel button.primary{background:#4b55ce;color:#fff}
+.frame-wrap{flex:1;min-height:0;display:flex;flex-direction:column;background:#fff;overflow:auto}
+.app-frame{border:0;width:100%;flex:1 0 auto;min-height:620px;display:block;background:#fff}
+.login-view{flex:1 0 auto;display:flex;align-items:center;justify-content:center;padding:16px;background:#f3f5f9}
+.login-card{background:#fff;color:#172033;border-radius:12px;padding:20px;width:100%;max-width:340px;box-shadow:0 4px 16px #1112}
+.login-card h1{font-size:18px;margin:0 0 4px}
+.login-card label{display:block;font-size:13px;font-weight:600;margin-top:12px}
+.login-card input{display:block;width:100%;margin-top:6px;padding:10px 12px;border:1px solid #cbd5e1;border-radius:9px;font-size:16px;font-family:inherit}
+.login-card button{width:100%;margin-top:16px;padding:11px}
 .error{color:#b91c1c;font-size:13px;min-height:18px;margin:10px 0 0}
 .change-link{display:inline-block;margin-top:8px;font-size:13px;color:#283b91;font-weight:700}
-@media(max-width:760px){.topbar{min-height:58px;padding:7px 9px;gap:7px;flex-wrap:wrap}.brand{font-size:13px}.brand small{font-size:8px}.auth,.install-hint{display:none}.toolbar{margin-left:auto;flex-wrap:wrap}.toolbar button{font-size:11px;padding:8px}.status{order:3;flex-basis:100%;max-width:none}.topbar{row-gap:4px}}
+@media(max-width:760px){.topbar{padding:6px 8px;gap:6px}.brand{font-size:13px}.brand small{font-size:8px}.auth{display:none}.pill{right:12px;bottom:12px;padding:10px 14px;font-size:13px}.notif-panel{right:12px;bottom:70px}}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging-compat.js"></script>
@@ -46,15 +58,20 @@ button:disabled{opacity:.5;cursor:not-allowed}
   <div class="brand">River Revir Creations<small>MANAGEMENT SYSTEM</small></div>
   <div class="spacer"></div>
   <span id="authLabel" class="auth">Sign in to continue</span>
-  <div class="toolbar">
-    <button id="enableBtn" class="primary" type="button" disabled>Enable Notifications</button>
-    <button id="testBtn" type="button" disabled>Send Test</button>
-    <button id="disableBtn" type="button" disabled>Disable</button>
-    <button id="signOutBtn" type="button" disabled>Sign out</button>
-  </div>
-  <span class="install-hint">Install this app from your browser menu</span>
-  <span id="pushStatus" class="status" role="status" aria-live="polite">Loading RRC Management…</span>
+  <button id="signOutBtn" type="button" disabled>Sign out</button>
 </header>
+<button id="notifPill" class="pill off" type="button" aria-expanded="false" aria-controls="notifPanel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span id="pillText">Push Center</span><span class="dot" aria-hidden="true"></span></button>
+<div id="notifPanel" class="notif-panel" role="dialog" aria-label="Push notifications" hidden>
+  <div class="panel-row"><span>Account</span><strong id="panelAccount">Signed out</strong></div>
+  <div class="panel-row"><span>Browser permission</span><strong id="panelPermission">—</strong></div>
+  <div class="panel-row"><span>This device</span><strong id="panelDevice">Not registered</strong></div>
+  <p id="pushStatus" class="panel-status" role="status" aria-live="polite">Loading RRC Management…</p>
+  <div class="toolbar">
+    <button id="enableBtn" class="primary" type="button" disabled>Enable notifications</button>
+    <button id="testBtn" type="button" disabled>Send test</button>
+    <button id="disableBtn" type="button" disabled>Disable</button>
+  </div>
+</div>
 <main class="frame-wrap">
   <section id="loginView" class="login-view">
     <form id="loginForm" class="login-card">
@@ -84,9 +101,37 @@ var authToken='';
 var frame=document.getElementById('rrcAppFrame');
 var frameLoaded=false;
 var messaging=null,deviceToken='',busy=false;
+var deviceRegistered=false,pillError=false;
 var $=function(id){return document.getElementById(id);};
 
-function status(s,error){$('pushStatus').textContent=s;$('pushStatus').style.color=error?'#fecaca':'#dce3f5';}
+function status(s,error){$('pushStatus').textContent=s;$('pushStatus').style.color=error?'#b91c1c':'#475569';pillError=!!error;updatePill();}
+
+// Pill and panel: a summary in the bar, all details in the popover.
+function updatePill(){
+  var perm=(window.Notification&&Notification.permission)||'unsupported';
+  var state,label;
+  if(!authToken){state='sign-in';label='Push Center · sign in';}
+  else if(pillError){state='error';label='Push Center · error';}
+  else if(deviceRegistered&&perm==='granted'){state='on';label='Push Center · on';}
+  else{state='off';label='Push Center · off';}
+  $('notifPill').className='pill '+(state==='sign-in'?'off':state);
+  $('pillText').textContent=label;
+  $('panelAccount').textContent=authToken?'Signed in':'Signed out';
+  $('panelPermission').textContent=perm==='granted'?'Allowed':perm==='denied'?'Blocked':perm==='default'?'Not asked yet':'Not supported';
+  $('panelDevice').textContent=deviceRegistered?'Registered':'Not registered';
+}
+function setPanelOpen(open){
+  $('notifPanel').hidden=!open;
+  $('notifPill').setAttribute('aria-expanded',open?'true':'false');
+}
+$('notifPill').addEventListener('click',function(e){
+  e.stopPropagation();
+  setPanelOpen($('notifPanel').hidden);
+});
+document.addEventListener('click',function(e){
+  if(!$('notifPanel').hidden&&!$('notifPanel').contains(e.target)&&e.target!==$('notifPill'))setPanelOpen(false);
+});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')setPanelOpen(false);});
 function showLoginError(msg){$('loginError').textContent=msg||'';}
 
 // Show the sign-in card when signed out; show the existing GAS dashboard and push controls when signed in.
@@ -98,6 +143,8 @@ function setAuth(token){
   $('signOutBtn').textContent='Sign out';
   $('loginView').hidden=on;
   frame.hidden=!on;
+  if(!on)deviceRegistered=false;
+  updatePill();
   if(on&&!frameLoaded){frame.src=GAS_URL;frameLoaded=true;}
   if(!on&&frameLoaded){frame.src='about:blank';frameLoaded=false;}
 }
@@ -254,6 +301,7 @@ $('enableBtn').addEventListener('click',function(){
     var result=await authedCall('registerRrcPushDevice',[deviceInfo(deviceToken)]);
     if(!result||result.success!==true)throw new Error(result&&result.message||'Device registration failed.');
     $('disableBtn').disabled=false;$('testBtn').disabled=false;
+    deviceRegistered=true;updatePill();
     return result.message||'This device is registered for RRC push notifications.';
   });
 });
@@ -279,6 +327,7 @@ $('disableBtn').addEventListener('click',function(){
     }
     if(window.firebase&&firebase.messaging)await firebase.messaging().deleteToken();
     deviceToken='';
+    deviceRegistered=false;updatePill();
     return'Push notifications have been disabled on this device.';
   });
 });
